@@ -140,7 +140,7 @@ function exerciseDone(i){addPoints(ex[i][2]);alert('أحسنت! أضفنا 5 ن�
 let walkSec=0,walkInt=null;function walkStart(){if(walkInt)return;walkInt=setInterval(()=>{walkSec++;$('walkClock').textContent=fmt(walkSec)},1000);$('walkStatus').textContent='المشي جارٍ…'}
 function walkStop(){if(!walkInt)return;clearInterval(walkInt);walkInt=null;if(!walkSec)return;let km=Math.max(0,+$('distance').value||0);db.sports.push({date:today(),seconds:walkSec,km});addPoints(10+Math.floor(walkSec/300)*2);$('walkStatus').textContent=`سُجل المشي: ${Math.floor(walkSec/60)} دقيقة، ${km} كم تقريباً.`;walkSec=0;$('walkClock').textContent='00:00';$('distance').value='';renderSport()}
 function renderSport(){$('sportLog').innerHTML=db.sports.filter(x=>x.date===today()).map(x=>`<div class="item"><span>مشي ${Math.floor(x.seconds/60)} دقيقة · ${x.km} كم</span></div>`).join('')||'<p class="muted">لا يوجد نشاط مسجل اليوم.</p>'}
-function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+Strings%60).padStart(2,'0')}
 let focus=1500,focusInt=null;function timerRender(){$('clock').textContent=fmt(focus)}
 function timerReset(){timerPause();focus=Math.max(1,Math.min(180,+$('focusMinutes').value||25))*60;timerRender()}
 function timerStart(){if(focusInt)return;focusInt=setInterval(()=>{focus--;timerRender();if(focus<=0){timerPause();addPoints(5);alert('أحسنت! انتهت جلسة التركيز وأضفنا 5 نقاط.')}},1000)}
@@ -161,3 +161,5 @@ function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;',
 function render(){let ts=db.tasks.filter(x=>x.date===today());$('points').textContent=db.points;$('doneCount').textContent=ts.filter(x=>x.done).length;$('studyMins').textContent=db.studies.filter(x=>x.date===today()).reduce((a,x)=>a+x.mins,0);$('streak').textContent=new Set(db.tasks.filter(x=>x.done).map(x=>x.completed)).size;renderTasks();renderPrayer();renderStudy();renderSport();renderRewards()}
 $('today').textContent=new Date().toLocaleDateString('ar-SA',{weekday:'long',year:'numeric',month:'long',day:'numeric'});renderExercises();renderAdhkar();render();prayerTimes();timerReset();
 </script></body></html>
+
+ 
